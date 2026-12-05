@@ -5,7 +5,7 @@ interface Notification {
   id: string;
   type: 'success' | 'warning' | 'danger' | 'info';
   message: string;
-  timestamp: Date;
+  timestamp: string;
   read: boolean;
 }
 
@@ -15,28 +15,28 @@ export const NotificationCenter: React.FC = () => {
       id: '1',
       type: 'success',
       message: 'Student admission approved',
-      timestamp: new Date(Date.now() - 1000 * 60 * 5),
+      timestamp: '5m ago',
       read: false,
     },
     {
       id: '2',
       type: 'warning',
       message: '3 students with pending complaints',
-      timestamp: new Date(Date.now() - 1000 * 60 * 30),
+      timestamp: '30m ago',
       read: false,
     },
     {
       id: '3',
       type: 'info',
       message: 'Monthly report generated',
-      timestamp: new Date(Date.now() - 1000 * 60 * 60),
+      timestamp: '1h ago',
       read: true,
     },
     {
       id: '4',
       type: 'danger',
       message: 'Room maintenance urgent - Room 304',
-      timestamp: new Date(Date.now() - 1000 * 60 * 120),
+      timestamp: '2h ago',
       read: true,
     },
   ]);
@@ -66,18 +66,7 @@ export const NotificationCenter: React.FC = () => {
     return icons[type] || 'ℹ';
   };
 
-  const formatTime = (date: Date): string => {
-    const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    const minutes = Math.floor(diff / 1000 / 60);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-
-    if (minutes < 1) return 'Just now';
-    if (minutes < 60) return `${minutes}m ago`;
-    if (hours < 24) return `${hours}h ago`;
-    return `${days}d ago`;
-  };
+  const formatTime = (value: string): string => value;
 
   return (
     <div className="notification-center">

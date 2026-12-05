@@ -27,15 +27,27 @@ export const StudentsPage: React.FC = () => {
       const data = await api.getStudents();
       setStudents(data);
       setError('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to load students');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load students');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadStudents();
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const data = await api.getStudents();
+        if (!cancelled) setStudents(data);
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load students');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void load();
+    return () => { cancelled = true; };
   }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -54,8 +66,8 @@ export const StudentsPage: React.FC = () => {
         medicalInfo: 'None',
       });
       loadStudents();
-    } catch (err: any) {
-      alert(err.message || 'Failed to create student');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to create student');
     }
   };
 
@@ -64,8 +76,8 @@ export const StudentsPage: React.FC = () => {
     try {
       await api.deleteStudent(id);
       loadStudents();
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete student');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to delete student');
     }
   };
 

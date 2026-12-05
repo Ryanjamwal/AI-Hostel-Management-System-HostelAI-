@@ -111,7 +111,7 @@ export const PredictiveMaintenancePage: React.FC = () => {
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
-              {explainMaintenanceRiskSHAP(selectedXaiSensor.tempC, selectedXaiSensor.vibrationRms, selectedXaiSensor.currentAmp, selectedXaiSensor.daysSinceService).attributions.map((attr: any, idx: number) => (
+              {explainMaintenanceRiskSHAP(selectedXaiSensor.tempC, selectedXaiSensor.vibrationRms, selectedXaiSensor.currentAmp, selectedXaiSensor.daysSinceService).attributions.map((attr, idx: number) => (
                 <div key={idx} style={{ backgroundColor: '#1e293b', padding: '0.75rem', borderRadius: '0.5rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.3rem' }}>
                     <span style={{ color: '#e2e8f0', fontWeight: 600 }}>{attr.featureName}</span>

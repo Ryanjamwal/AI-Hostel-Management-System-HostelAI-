@@ -27,15 +27,27 @@ export const ComplaintsPage: React.FC = () => {
       const data = await api.getComplaints();
       setComplaints(data);
       setError('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to load complaints');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load complaints');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadComplaints();
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const data = await api.getComplaints();
+        if (!cancelled) setComplaints(data);
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load complaints');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void load();
+    return () => { cancelled = true; };
   }, []);
 
   const handleDescriptionChange = (text: string) => {
@@ -63,8 +75,8 @@ export const ComplaintsPage: React.FC = () => {
       });
       setAiPrediction(null);
       await loadComplaints();
-    } catch (err: any) {
-      alert(err.message || 'Failed to create complaint');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to create complaint');
     }
   };
 
@@ -72,8 +84,8 @@ export const ComplaintsPage: React.FC = () => {
     try {
       await api.updateComplaintStatus(id, newStatus);
       loadComplaints();
-    } catch (err: any) {
-      alert(err.message || 'Failed to update complaint status');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to update complaint status');
     }
   };
 

@@ -75,7 +75,7 @@ export const AIEvalDashboardPage: React.FC = () => {
                   <span style={{ fontSize: '0.75rem', color: '#718096' }}>({log.modelVersion})</span>
                 </div>
                 <div style={{ fontSize: '0.85rem', color: '#4a5568' }}>
-                  Prediction: <strong>{log.prediction}</strong> ({log.confidence}% confidence)
+                  Prediction: <strong>{typeof log.prediction === 'string' ? log.prediction : JSON.stringify(log.prediction)}</strong> ({log.confidence}% confidence)
                 </div>
                 <div style={{ fontSize: '0.75rem', color: '#a0aec0', marginTop: '0.2rem' }}>
                   {new Date(log.timestamp).toLocaleString()} • Tenant: {log.tenantId}

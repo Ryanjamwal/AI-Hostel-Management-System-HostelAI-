@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HostelAI.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6cb3eff9150bc9d9c1bda38d0f0117cdab882a73")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1bed7368c97d10efb924def07964252c3546ebe0")]
 [assembly: System.Reflection.AssemblyProductAttribute("HostelAI.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HostelAI.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

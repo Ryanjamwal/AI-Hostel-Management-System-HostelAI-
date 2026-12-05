@@ -41,13 +41,15 @@ export function classifyComplaintText(text: string): ComplaintTextClassification
   });
 
   let maxProb = 0;
-  let bestCategory: any = 'Plumbing';
+  let bestCategory: ComplaintTextClassification['category'] = 'Plumbing';
 
   Object.keys(posteriors).forEach(cat => {
     posteriors[cat] = parseFloat((posteriors[cat] / totalPosterior).toFixed(3));
     if (posteriors[cat] > maxProb) {
       maxProb = posteriors[cat];
-      bestCategory = cat;
+      if (cat === 'Plumbing' || cat === 'Electrical' || cat === 'Carpentry' || cat === 'Wi-Fi / IT' || cat === 'Cleanliness') {
+        bestCategory = cat;
+      }
     }
   });
 

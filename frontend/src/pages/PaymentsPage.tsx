@@ -13,8 +13,8 @@ export const PaymentsPage: React.FC = () => {
     amount: 4500,
     type: 'Hostel Fee',
     status: 'Completed',
-    paymentDate: new Date().toISOString(),
-    referenceNumber: `TXN-${Math.floor(100000 + Math.random() * 900000)}`,
+    paymentDate: '2026-12-05',
+    referenceNumber: 'TXN-PENDING',
   });
 
   const loadPayments = async () => {
@@ -23,15 +23,27 @@ export const PaymentsPage: React.FC = () => {
       const data = await api.getPayments();
       setPayments(data);
       setError('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to load transactions');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load transactions');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadPayments();
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const data = await api.getPayments();
+        if (!cancelled) setPayments(data);
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load transactions');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void load();
+    return () => { cancelled = true; };
   }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -44,12 +56,12 @@ export const PaymentsPage: React.FC = () => {
         amount: 4500,
         type: 'Hostel Fee',
         status: 'Completed',
-        paymentDate: new Date().toISOString(),
-        referenceNumber: `TXN-${Math.floor(100000 + Math.random() * 900000)}`,
+        paymentDate: '2026-12-05',
+        referenceNumber: 'TXN-PENDING',
       });
       loadPayments();
-    } catch (err: any) {
-      alert(err.message || 'Failed to process payment');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to process payment');
     }
   };
 

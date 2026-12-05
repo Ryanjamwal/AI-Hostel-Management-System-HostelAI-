@@ -35,7 +35,7 @@ export const ResearchLabPage: React.FC = () => {
           </p>
           <div style={{ backgroundColor: '#0f172a', color: '#f8fafc', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.8rem' }}>
             <div style={{ fontWeight: 700, color: '#38bdf8', marginBottom: '0.4rem' }}>Live SHAP Waterfall: Roommate Compatibility (96%)</div>
-            {sampleXai.attributions.map((attr: any, idx: number) => (
+            {sampleXai.attributions.map((attr, idx: number) => (
               <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #1e293b', padding: '0.2rem 0' }}>
                 <span style={{ color: '#cbd5e1' }}>{attr.featureName}</span>
                 <strong style={{ color: attr.shapValue > 0 ? '#4ade80' : '#f87171' }}>

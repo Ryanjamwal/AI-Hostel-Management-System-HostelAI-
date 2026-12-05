@@ -13,7 +13,7 @@ type MqttCallback = (message: MqttSensorMessage) => void;
 
 class MqttBrokerSimulator {
   private subscribers: Map<string, Set<MqttCallback>> = new Map();
-  private timer: any = null;
+  private timer: ReturnType<typeof setInterval> | null = null;
 
   subscribe(topic: string, callback: MqttCallback) {
     if (!this.subscribers.has(topic)) {

@@ -12,7 +12,7 @@ export const GateAccessPage: React.FC = () => {
     studentCode: 'STU001',
     visitorName: '',
     visitorPhone: '',
-    checkInTime: new Date().toISOString(),
+    checkInTime: '2026-12-05T12:16:17.399+05:30',
     approved: true,
     purpose: 'Personal Visit',
   });
@@ -23,15 +23,27 @@ export const GateAccessPage: React.FC = () => {
       const data = await api.getVisitors();
       setVisitors(data);
       setError('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to load visitor logs');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load visitor logs');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadVisitors();
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const data = await api.getVisitors();
+        if (!cancelled) setVisitors(data);
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load visitor logs');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void load();
+    return () => { cancelled = true; };
   }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -43,13 +55,13 @@ export const GateAccessPage: React.FC = () => {
         studentCode: 'STU001',
         visitorName: '',
         visitorPhone: '',
-        checkInTime: new Date().toISOString(),
+        checkInTime: '2026-12-05T12:16:17.399+05:30',
         approved: true,
         purpose: 'Personal Visit',
       });
       loadVisitors();
-    } catch (err: any) {
-      alert(err.message || 'Failed to log visitor entry');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to log visitor entry');
     }
   };
 

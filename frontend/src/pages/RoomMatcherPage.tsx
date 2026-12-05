@@ -69,7 +69,7 @@ export const RoomMatcherPage: React.FC = () => {
                       SHAP Explainable AI Feature Attribution:
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.5rem' }}>
-                      {xai.attributions.map((attr: any, i: number) => (
+                      {xai.attributions.map((attr, i: number) => (
                         <div key={i} style={{ fontSize: '0.8rem', backgroundColor: '#f7fafc', padding: '0.4rem 0.6rem', borderRadius: '0.25rem', border: '1px solid #edf2f7' }}>
                           <span style={{ color: '#718096' }}>{attr.featureName}: </span>
                           <strong style={{ color: attr.shapValue > 0 ? '#38a169' : '#e53e3e' }}>

@@ -12,7 +12,7 @@ export type HostelEventType =
 
 export interface HostelEventPayload {
   type: HostelEventType;
-  payload: any;
+  payload: unknown;
   timestamp: string;
   source: string;
 }
@@ -35,7 +35,7 @@ class EventBusService {
     }
   }
 
-  emit(eventType: HostelEventType, payload: any, source: string = 'System') {
+  emit(eventType: HostelEventType, payload: unknown, source: string = 'System') {
     const event: HostelEventPayload = {
       type: eventType,
       payload,

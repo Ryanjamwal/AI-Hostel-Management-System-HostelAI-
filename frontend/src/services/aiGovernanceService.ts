@@ -5,8 +5,8 @@ export interface AIInferenceAuditRecord {
   inferenceId: string;
   modelName: string;
   modelVersion: string;
-  inputs: Record<string, any>;
-  prediction: any;
+  inputs: Record<string, string | number | boolean>;
+  prediction: string | Record<string, unknown>;
   confidence: number;
   shapAttributions: Record<string, number>;
   humanApproved: boolean;
@@ -48,8 +48,8 @@ class AIGovernanceStore {
   logInference(
     modelName: string,
     modelVersion: string,
-    inputs: Record<string, any>,
-    prediction: any,
+    inputs: Record<string, string | number | boolean>,
+    prediction: string | Record<string, unknown>,
     confidence: number,
     shapAttributions: Record<string, number>,
     tenantId = 'TENANT-NORTH'

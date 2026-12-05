@@ -22,15 +22,27 @@ export const RoomsPage: React.FC = () => {
       const data = await api.getRooms();
       setRooms(data);
       setError('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to load rooms');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to load rooms');
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadRooms();
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const data = await api.getRooms();
+        if (!cancelled) setRooms(data);
+      } catch (err: unknown) {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Failed to load rooms');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    void load();
+    return () => { cancelled = true; };
   }, []);
 
   const handleCreate = async (e: React.FormEvent) => {
@@ -46,8 +58,8 @@ export const RoomsPage: React.FC = () => {
         status: 'Available',
       });
       loadRooms();
-    } catch (err: any) {
-      alert(err.message || 'Failed to create room');
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : 'Failed to create room');
     }
   };
 

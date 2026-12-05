@@ -69,7 +69,7 @@ async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
       return response.json();
     }
     return {} as T;
-  } catch (err: any) {
+  } catch (err: unknown) {
     // Handling GET & POST fallback in standalone mode or backend error
     if (endpoint === '/dashboard') {
       return {

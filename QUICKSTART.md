@@ -23,7 +23,7 @@ dotnet run
 
 You should see:
 
-```
+```text
 HostelAI API is running
 Press Ctrl+C to stop the service
 ```
@@ -45,7 +45,7 @@ npm run dev
 
 You should see:
 
-```
+```text
 VITE v8.2.0  ready in 123 ms
 
 ➜  Local:   http://localhost:5173/
@@ -57,7 +57,7 @@ VITE v8.2.0  ready in 123 ms
 2. You'll be redirected to login page
 3. Enter credentials:
 
-   ```
+   ```text
    Email: admin@hostelai.com
    Password: Password@123
    ```

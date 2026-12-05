@@ -74,7 +74,7 @@
 
 ## 📋 Demo Credentials
 
-```
+```text
 Admin
   Email: admin@hostelai.com
   Password: Password@123
@@ -101,12 +101,14 @@ Student
 ### Backend Setup
 
 1. Update NuGet packages:
+
    ```bash
    cd backend/HostelAI.API
    dotnet restore
    ```
 
 2. Configure JWT settings in `appsettings.json`:
+
    ```json
    {
      "Jwt": {
@@ -119,11 +121,13 @@ Student
    ```
 
 3. Run migrations:
+
    ```bash
    dotnet ef database update
    ```
 
 4. Start the API:
+
    ```bash
    dotnet run
    ```
@@ -131,12 +135,14 @@ Student
 ### Frontend Setup
 
 1. Install dependencies:
+
    ```bash
    cd frontend
    npm install
    ```
 
 2. Start the dev server:
+
    ```bash
    npm run dev
    ```
@@ -147,7 +153,7 @@ Student
 
 ## 📁 File Structure
 
-```
+```text
 backend/HostelAI.API/
 ├── Services/
 │   ├── JwtService.cs
@@ -182,7 +188,8 @@ Documentation:
 ## 🔄 Authentication Flow
 
 ### Login Flow
-```
+
+```text
 1. User enters email and password on Login page
 2. Frontend sends POST /api/auth/login
 3. Backend verifies credentials
@@ -193,7 +200,8 @@ Documentation:
 ```
 
 ### Protected Route Flow
-```
+
+```text
 1. User navigates to protected route
 2. ProtectedRoute component checks isAuthenticated
 3. If not authenticated → redirect to login
@@ -202,7 +210,8 @@ Documentation:
 ```
 
 ### API Request Flow
-```
+
+```text
 1. Frontend includes token in Authorization header
 2. Backend validates JWT signature and expiration
 3. If valid → extract claims and proceed
@@ -220,6 +229,7 @@ Documentation:
 ## 🎯 Next Steps
 
 ### Phase 2: Enhanced Admin Experience with Charts
+
 - Integrate charting library (e.g., Chart.js, Recharts)
 - Create analytics dashboard
 - Add occupancy trends
@@ -227,6 +237,7 @@ Documentation:
 - Complaint analytics
 
 ### Phase 3: UI Polish
+
 - Implement role-based dashboards
 - Add admin sidebar navigation
 - Create responsive mobile layouts
@@ -234,6 +245,7 @@ Documentation:
 - Add animations and transitions
 
 ### Phase 4: Advanced Features
+
 - Implement refresh tokens
 - Add password reset flow
 - Multi-factor authentication
@@ -244,6 +256,7 @@ Documentation:
 ## 📖 Documentation
 
 For detailed setup and usage instructions, see:
+
 - `AUTHENTICATION.md` - Complete authentication guide
 - `ARCHITECTURE.md` - System architecture overview
 - `DATABASE.md` - Database schema reference
@@ -251,6 +264,7 @@ For detailed setup and usage instructions, see:
 ## 🧪 Testing
 
 ### Test Login Endpoint
+
 ```bash
 curl -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
@@ -258,6 +272,7 @@ curl -X POST http://localhost:5000/api/auth/login \
 ```
 
 ### Test Protected Endpoint
+
 ```bash
 curl -X GET http://localhost:5000/api/auth/me \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
